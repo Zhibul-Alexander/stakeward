@@ -46,7 +46,7 @@ const simulateConfig = z
     minContextSlot: slot.optional(),
   })
   .refine((config) => config.sigVerify !== true || config.replaceRecentBlockhash !== true, {
-    message: 'sigVerify and replaceRecentBlockhash cannot both be true',
+    error: 'sigVerify and replaceRecentBlockhash cannot both be true',
   });
 
 const sendConfig = z.strictObject({

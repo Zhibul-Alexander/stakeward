@@ -21,7 +21,19 @@ trustPolicyExclude:
 overrides:
   # @cloudflare/vitest-pool-workers@0.22.0 pins miniflare 5.20260815.0-alpha / wrangler 4.124.0 with undici 7.29.0
   # and sharp 0.35.2 (GHSA advisories, test-only path). Patch-level bumps; remove when pool-workers updates.
-  'undici@<7.29.1': 7.29.1
+  # undici below 7.30.1 (2026-12: DoS, cache poisoning, dropped TLS options), also via wrangler 4.146.0 > miniflare.
+  'undici@>=7.0.0 <7.30.1': 7.30.5
+  # undici 8 below 8.12.2: the same advisories, via jsdom 30.1.1 (web tests only). Remove when jsdom is updated.
+  'undici@>=8.0.0 <8.12.2': 8.12.4
+  # ws below 8.23.0: memory exhaustion by pong replies. Via miniflare (local dev, tests) and @solana/kit's WebSocket
+  # channel, which the site never opens (no WebSocket, CLAUDE.md section 3). Remove when both parents ask for it.
+  'ws@>=8.0.0 <8.23.0': 8.23.1
+  # cross-spawn below 7.1.1: command injection on Windows. Via eslint (^7.0.6); lint only. Remove when the lockfile
+  # resolves 7.1.1 or later by itself.
+  'cross-spawn@>=7.0.0 <7.1.1': 7.1.2
+  # zod 4 below 4.6.6: memory exhaustion on oversized collections. Via eslint-plugin-react-hooks and
+  # @cloudflare/vitest-pool-workers (lint and tests); the worker's own zod is 4.6.7 in its package.json.
+  'zod@>=4.0.0 <4.6.6': 4.6.7
   # sharp below 0.35.5: GHSA-wq5f-xc86-pv6w (librsvg, 2026-10-06), also via wrangler 4.146.0 > miniflare. Local
   # dev and tests only: the deployed worker does not contain sharp.
   'sharp@<0.35.5': 0.35.5
