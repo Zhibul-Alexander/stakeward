@@ -29,8 +29,8 @@ describe('/challenge after the challenge', () => {
     renderPage();
     expect(screen.getByRole('heading', { level: 1, name: TITLE })).toBeInTheDocument();
     expect(within(hero()).getByText('Finished · Solana mainnet')).toBeInTheDocument();
-    expect(within(hero()).getByText(/^From 13 October 2026 to 28 October 2026 the private main key/)).toBeInTheDocument();
-    expect(figure('Staked at the start')).toHaveTextContent('1.01027876 SOL');
+    expect(within(hero()).getByText(/^From 13 October 2026 to 28 October 2026 this page ran a public challenge\./)).toBeInTheDocument();
+    expect(figure('In the stake account at the start')).toHaveTextContent('1.01027876 SOL');
     expect(figure('Taken by anyone else')).toHaveTextContent('0 SOL');
     expect(figure('Withdrawn by us at the end')).toHaveTextContent('1.012233898 SOL');
     expect(within(hero()).getByText('The extra 0.001955138 SOL is staking rewards.')).toBeInTheDocument();
@@ -56,7 +56,7 @@ describe('/challenge after the challenge', () => {
     expect(document.querySelector('[data-slot="challenge-key"]')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Copy key' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Try to steal it here' })).toBeNull();
-    expect(screen.getByText(/^Never send SOL or any other token to the main key's address\./)).toBeInTheDocument();
+    expect(screen.getByText(/^Never send SOL or any other token to the published main key's address\./)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Check your own stake' })).toHaveAttribute('href', '/app');
     expect(screen.getByRole('link', { name: 'Watch the demo' })).toHaveAttribute('href', '/demo');
   });

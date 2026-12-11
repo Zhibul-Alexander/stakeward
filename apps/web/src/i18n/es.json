@@ -2661,10 +2661,10 @@
   "challenge": {
     "title": "El reto terminó. Nadie se llevó los SOL.",
     "finished": "Terminado · Solana mainnet",
-    "intro": "Del {start} al {end} la clave principal privada de una cuenta de stake real fue pública en esta página. Cualquiera podía copiar la clave e intentar llevarse los SOL. Nadie pudo: el stake estaba bloqueado con una segunda clave, y esa clave la teníamos solo nosotros.",
+    "intro": "Del {start} al {end} esta página tuvo un reto público. Mostraba la clave principal privada de una cuenta de stake real, y cualquiera podía copiarla e intentar llevarse los SOL. Nadie pudo: el stake estaba bloqueado con una segunda clave, y esa clave la teníamos solo nosotros.",
     "figures": {
       "label": "El resultado",
-      "start": "En stake al empezar",
+      "start": "En la cuenta de stake al empezar",
       "taken": "Robado por otros",
       "withdrawn": "Retirado por nosotros al final",
       "rewards": "Los {rewards} de más son recompensas de staking."
@@ -2673,19 +2673,19 @@
       "title": "Qué había en esta página",
       "key": "La clave principal de la cuenta de stake completa, con un botón para copiarla y los pasos para importarla en Phantom, Solflare o Backpack. Quien la copiaba podía firmar como firma el dueño.",
       "lock": "El stake estaba bloqueado hasta el {until}. Mientras un bloqueo está en vigor, retirar los SOL y cambiar de dueño necesitan también la firma de la segunda clave.",
-      "counter": "Un contador leía la cuenta de stake en la red y mostraba cuánto se habían llevado. Se quedó en 0 SOL. La página también daba comandos de la CLI de Solana para tres intentos: retirar los SOL, cambiar de dueño y quitar el bloqueo."
+      "counter": "Un contador leía la cuenta de stake en la red y mostraba cuánto se habían llevado. Durante todo el reto mostró 0 SOL. La página también daba comandos de la CLI de Solana para tres intentos: retirar los SOL, cambiar de dueño y quitar el bloqueo."
     },
     "events": {
       "title": "Cómo fue",
-      "start": "Pusimos {amount} en stake en la mainnet de Solana, lo bloqueamos con una segunda clave y publicamos aquí la clave principal.",
-      "rescue": "Terminamos el reto con Rescate, el paso que da un dueño cuando le roban la clave principal. Una transacción, firmada por la clave principal, la segunda clave y una billetera nueva, pasó el stake a la billetera nueva. Desde ese momento la clave pública ya no controlaba nada.",
+      "start": "Pusimos {amount} en una cuenta de stake en la mainnet de Solana, la bloqueamos con una segunda clave y publicamos aquí la clave principal.",
+      "rescue": "Terminamos el reto con Rescate, el paso que da un dueño cuando le roban la clave principal. Una transacción, firmada por la clave principal, la segunda clave y una billetera nueva, pasó el stake a la billetera nueva. Desde ese momento la clave principal publicada ya no controlaba nada.",
       "withdraw": "La segunda clave quitó el bloqueo y la billetera nueva retiró {amount}.",
       "transaction": "Transacción en Solana Explorer"
     },
     "stakeAccount": "Cuenta de stake",
-    "mainKey": "Dirección de la clave principal pública",
+    "mainKey": "Dirección de la clave principal publicada",
     "why": "El programa de stake comprueba el bloqueo por sí mismo: hasta que termina, retirar y cambiar de dueño necesitan también la firma de la segunda clave. Stakeward no estaba en medio, y tampoco habría podido dejar pasar a nadie.",
-    "neverSend": "Nunca envíes SOL ni ningún otro token a la dirección de la clave principal. Su clave fue pública, así que cualquiera puede llevarse lo que envíes.",
+    "neverSend": "Nunca envíes SOL ni ningún otro token a la dirección de la clave principal publicada. Todos pudieron ver su clave, así que cualquiera puede llevarse lo que envíes.",
     "checkYours": "Revisa tu propio stake",
     "demo": "Ver la demo"
   },

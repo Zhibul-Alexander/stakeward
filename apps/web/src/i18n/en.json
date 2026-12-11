@@ -2661,10 +2661,10 @@
   "challenge": {
     "title": "The challenge is over. No one took the SOL.",
     "finished": "Finished · Solana mainnet",
-    "intro": "From {start} to {end} the private main key of a real stake account was public on this page. Anyone could copy the key and try to take the SOL. No one could: the stake was locked with a second key, and that key stayed with us.",
+    "intro": "From {start} to {end} this page ran a public challenge. It showed the private main key of a real stake account, and anyone could copy the key and try to take the SOL. No one could: the stake was locked with a second key, and that key stayed with us.",
     "figures": {
       "label": "The result",
-      "start": "Staked at the start",
+      "start": "In the stake account at the start",
       "taken": "Taken by anyone else",
       "withdrawn": "Withdrawn by us at the end",
       "rewards": "The extra {rewards} is staking rewards."
@@ -2673,19 +2673,19 @@
       "title": "What was on this page",
       "key": "The main key of the stake account in full, with a button to copy it and steps to import it into Phantom, Solflare or Backpack. Whoever copied it could sign as the owner does.",
       "lock": "The stake was locked until {until}. While a lock is in force, withdrawing the SOL and changing the owner need the second key's signature too.",
-      "counter": "A counter read the stake account from the network and showed how much had been taken. It stayed at 0 SOL. The page also gave Solana CLI commands for three attempts: withdraw the SOL, change the owner, remove the lock."
+      "counter": "A counter read the stake account from the network and showed how much had been taken. Through the whole challenge it showed 0 SOL. The page also gave Solana CLI commands for three attempts: withdraw the SOL, change the owner, remove the lock."
     },
     "events": {
       "title": "How it went",
-      "start": "We staked {amount} on Solana mainnet, locked it with a second key and published the main key here.",
-      "rescue": "We ended the challenge with Rescue, the step an owner takes when a main key is stolen. One transaction, signed by the main key, the second key and a new wallet, moved the stake to the new wallet. From that moment the public key controlled nothing.",
+      "start": "We put {amount} into a stake account on Solana mainnet, locked it with a second key and published the main key here.",
+      "rescue": "We ended the challenge with Rescue, the step an owner takes when a main key is stolen. One transaction, signed by the main key, the second key and a new wallet, moved the stake to the new wallet. From that moment the published main key controlled nothing.",
       "withdraw": "The second key removed the lock, and the new wallet withdrew {amount}.",
       "transaction": "Transaction in Solana Explorer"
     },
     "stakeAccount": "Stake account",
-    "mainKey": "Address of the public main key",
+    "mainKey": "Address of the published main key",
     "why": "The stake program checks the lock itself: until it ends, withdrawing and changing the owner need the second key's signature too. Stakeward was not in the way, and it could not have let anyone through either.",
-    "neverSend": "Never send SOL or any other token to the main key's address. Its key was public, so anyone can take what you send.",
+    "neverSend": "Never send SOL or any other token to the published main key's address. Everyone could see its key, so anyone can take what you send.",
     "checkYours": "Check your own stake",
     "demo": "Watch the demo"
   },
