@@ -445,3 +445,12 @@ Prod работает на https://stakeward-prod.stakeward.workers.dev. 09.10.2
 - [ ] (D156) Ссылки https://stakeward.com/learn/faq и https://stakeward.com/rescue в Telegram: в превью у каждой свой заголовок («Questions and answers · Stakeward», «Rescue your stake · Stakeward») и описание.
 - [ ] (D156) На сайте пройти лендинг → Your accounts → Rescue → Details → Costs: заголовок вкладки браузера меняется на каждой странице. Сменить язык на GE: заголовок вкладки по-грузински.
 - [ ] (D156) view-source:https://stakeward.com/learn/costs: свой `<title>` и `<link rel="canonical" href="https://stakeward.com/learn/costs" />`; view-source:https://stakeward.com/ без canonical.
+
+## /challenge: челлендж завершён (D158, 11.12.2026)
+
+Пункты раздела «/challenge на mainnet (D154)» выше больше не действуют: живой страницы нет.
+
+- [ ] После деплоя открыть https://stakeward.com/challenge на 1280 и на телефоне, в светлой и тёмной теме: «Finished · Solana mainnet», заголовок «The challenge is over. No one took the SOL.», Taken by anyone else 0 SOL, Staked at the start 1.01027876 SOL, Withdrawn by us at the end 1.012233898 SOL. Ключа, кнопки Copy key и команд на странице нет.
+- [ ] Две ссылки «Transaction in Solana Explorer» открывают транзакции mainnet от 28.10.2026 (два AuthorizeChecked) и 04.11.2026 (Withdraw 1.012233898 SOL).
+- [ ] В шапке prod и dev — «Challenge results»; на dev та же страница, ссылки ведут в эксплорер mainnet.
+- [ ] Прочитать страницу на ES и GE.

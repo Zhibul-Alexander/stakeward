@@ -50,7 +50,7 @@
     "home": "Inicio de Stakeward",
     "app": "Tus cuentas",
     "demo": "Demo",
-    "challenge": "Intenta robarlo",
+    "challenge": "Resultado del reto",
     "tryTestnet": "Probar en la red de pruebas",
     "tryMainnet": "Ir a mainnet",
     "more": "Más",
@@ -2659,94 +2659,35 @@
     "aiTask": "Explica qué muestra esta prueba sobre mi stake y qué debo hacer."
   },
   "challenge": {
-    "title": "Intenta robarlo",
-    "network": {
-      "mainnet": "En vivo en Solana mainnet",
-      "devnet": "En vivo en Solana devnet"
+    "title": "El reto terminó. Nadie se llevó los SOL.",
+    "finished": "Terminado · Solana mainnet",
+    "intro": "Del {start} al {end} la clave principal privada de una cuenta de stake real fue pública en esta página. Cualquiera podía copiar la clave e intentar llevarse los SOL. Nadie pudo: el stake estaba bloqueado con una segunda clave, y esa clave la teníamos solo nosotros.",
+    "figures": {
+      "label": "El resultado",
+      "start": "En stake al empezar",
+      "taken": "Robado por otros",
+      "withdrawn": "Retirado por nosotros al final",
+      "rewards": "Los {rewards} de más son recompensas de staking."
     },
-    "intro": "La clave principal de este stake es pública. Llévate los SOL si puedes: sin la segunda clave que controla el bloqueo, la red rechaza el intento.",
-    "hero": {
-      "label": "La cuenta de stake ahora mismo",
-      "balance": "En la cuenta de stake",
-      "taken": "Robado",
-      "lockedUntil": "Bloqueado hasta",
-      "loading": "Leyendo la cuenta de stake de la red",
-      "error": "No se pudo leer la red en este momento.",
-      "retry": "Reintentar",
-      "scope": "Robado cuenta solo el stake. Los SOL de la propia billetera no están bajo el bloqueo.",
-      "simulate": "Intenta robarlo aquí",
-      "simulateHint": "Una simulación gratuita en la red. No necesitas billetera."
+    "was": {
+      "title": "Qué había en esta página",
+      "key": "La clave principal de la cuenta de stake completa, con un botón para copiarla y los pasos para importarla en Phantom, Solflare o Backpack. Quien la copiaba podía firmar como firma el dueño.",
+      "lock": "El stake estaba bloqueado hasta el {until}. Mientras un bloqueo está en vigor, retirar los SOL y cambiar de dueño necesitan también la firma de la segunda clave.",
+      "counter": "Un contador leía la cuenta de stake en la red y mostraba cuánto se habían llevado. Se quedó en 0 SOL. La página también daba comandos de la CLI de Solana para tres intentos: retirar los SOL, cambiar de dueño y quitar el bloqueo."
     },
-    "devnetOnly": "Solo en devnet: estos SOL no tienen valor. Nunca pegues una clave que tenga fondos reales en ningún sitio ni billetera que no controles.",
-    "keyTitle": "La clave principal, pública a propósito",
-    "keyHint": "Las billeteras la llaman clave privada.",
-    "keyLoading": "Cargando la clave",
-    "keyErrorTitle": "No se pudo cargar la clave",
-    "keyErrorBody": "No se pudo obtener la clave del servidor de Stakeward. Espera un minuto y vuelve a intentarlo.",
-    "copyKey": "Copiar clave",
-    "copied": "Copiada",
-    "copyFailed": "No se pudo copiar. Selecciona la clave y cópiala a mano.",
-    "import": {
-      "title": "Impórtala en una billetera",
-      "copy": "Copia la clave.",
-      "open": "En Phantom, Solflare o Backpack, elige Add account y luego Import private key.",
-      "paste": "Pega la clave, abre el stake e intenta retirarlo.",
-      "devnet": "Cambia la billetera a devnet."
+    "events": {
+      "title": "Cómo fue",
+      "start": "Pusimos {amount} en stake en la mainnet de Solana, lo bloqueamos con una segunda clave y publicamos aquí la clave principal.",
+      "rescue": "Terminamos el reto con Rescate, el paso que da un dueño cuando le roban la clave principal. Una transacción, firmada por la clave principal, la segunda clave y una billetera nueva, pasó el stake a la billetera nueva. Desde ese momento la clave pública ya no controlaba nada.",
+      "withdraw": "La segunda clave quitó el bloqueo y la billetera nueva retiró {amount}.",
+      "transaction": "Transacción en Solana Explorer"
     },
-    "neverSend": "Nunca envíes SOL ni ningún otro token a esta dirección. Todos ven esta clave, así que cualquiera puede llevarse lo que envíes.",
-    "feeHint": "Para intentarlo no necesitas SOL en esta clave. Una app de billetera te pedirá algo para pagar la comisión: no lo envíes. La simulación de arriba es gratis, y en la CLI de Solana paga tu propia billetera con --fee-payer, como hacen los comandos de abajo.",
-    "qr": {
-      "title": "Ábrela en tu teléfono",
-      "hint": "Escanea para abrir esta página en tu teléfono y luego copia la clave en la app de tu billetera.",
-      "label": "Código QR del enlace a esta página"
-    },
-    "mainKey": "Dirección de la clave principal",
     "stakeAccount": "Cuenta de stake",
-    "secondKey": "Segunda clave (solo la dirección)",
-    "canTitle": "Con esta clave, un ladrón puede",
-    "can": {
-      "staker": "Pasar a otra dirección el derecho a gestionar el staking. La clave principal puede recuperarlo.",
-      "delegate": "Hacer staking con cualquier validador, o dejar de hacerlo.",
-      "split": "Dividir la cuenta de stake en dos. La nueva lleva el mismo bloqueo."
-    },
-    "cannotTitle": "Con esta clave, un ladrón no puede",
-    "cannot": {
-      "withdraw": "Sacar los SOL de la cuenta de stake.",
-      "owner": "Pasar la cuenta de stake a otra billetera.",
-      "lock": "Quitar o acortar el bloqueo."
-    },
-    "why": "El propio programa de stake comprueba el bloqueo: hasta que termine, para retirar y para cambiar el propietario también hace falta la firma de la segunda clave. Stakeward no está en medio, y tampoco podría dejarte pasar.",
-    "proof": "Ver el bloqueo en vivo",
-    "explorer": "Abrir en Solana Explorer",
-    "try": {
-      "title": "Pruébalo desde la línea de comandos",
-      "show": "Mostrar los comandos",
-      "intro": {
-        "mainnet": "Todos los comandos de abajo son reales y se ejecutan en mainnet. Los tres intentos del final firman con la clave principal y el propio programa de stake los rechaza.",
-        "devnet": "Todos los comandos de abajo son reales y se ejecutan en devnet. Los tres intentos del final firman con la clave principal y el propio programa de stake los rechaza."
-      },
-      "waitingForKey": "Los comandos aparecerán cuando se haya cargado la clave.",
-      "setupTitle": {
-        "mainnet": "Crea una billetera propia para pagar las comisiones",
-        "devnet": "Crea una billetera de devnet para pagar las comisiones"
-      },
-      "setupHint": {
-        "mainnet": "Las comisiones las paga tu propio archivo de billetera. Envíale unos 0.001 SOL, lo mínimo que puede tener una cuenta nueva. Necesitas la CLI de Solana.",
-        "devnet": "Los intentos se pagan desde tu propia billetera desechable, así que la clave robada nunca necesita SOL. Necesitas la CLI de Solana."
-      },
-      "walletLabel": "Crear me.json",
-      "fundLabel": {
-        "mainnet": "Mostrar su dirección, para enviarle unos 0.001 SOL",
-        "devnet": "Obtener 1 SOL de devnet"
-      },
-      "keyFileTitle": "Guarda la clave principal robada como thief.json",
-      "withdraw": "Intenta retirar todos los SOL a tu billetera",
-      "withdrawExpect": "Resultado esperado: rechazado. El bloqueo está activo y la segunda clave no firmó.",
-      "owner": "Intenta hacer de tu billetera el nuevo propietario",
-      "ownerExpect": "Resultado esperado: rechazado. Para cambiar el propietario mientras dura el bloqueo hace falta la segunda clave.",
-      "unlock": "Intenta quitar el bloqueo",
-      "unlockExpect": "Resultado esperado: rechazado. Solo la segunda clave puede cambiar el bloqueo antes de que termine."
-    }
+    "mainKey": "Dirección de la clave principal pública",
+    "why": "El programa de stake comprueba el bloqueo por sí mismo: hasta que termina, retirar y cambiar de dueño necesitan también la firma de la segunda clave. Stakeward no estaba en medio, y tampoco habría podido dejar pasar a nadie.",
+    "neverSend": "Nunca envíes SOL ni ningún otro token a la dirección de la clave principal. Su clave fue pública, así que cualquiera puede llevarse lo que envíes.",
+    "checkYours": "Revisa tu propio stake",
+    "demo": "Ver la demo"
   },
   "proof": {
     "title": "Comprobante de bloqueo del stake",
@@ -2993,8 +2934,8 @@
       "description": "Lo que vigila el monitor de Stakeward: las cuentas de stake bloqueadas, los SOL que guardan y las alertas que ha enviado."
     },
     "challenge": {
-      "title": "Intenta robarlo · Stakeward",
-      "description": "La clave principal de este stake es pública. Llévate los SOL si puedes: sin la segunda clave que controla el bloqueo, la red rechaza el intento."
+      "title": "El reto terminó: nadie se llevó los SOL · Stakeward",
+      "description": "Durante 15 días la clave principal de un stake real en la mainnet de Solana fue pública. Nadie pudo llevarse los SOL sin la segunda clave. Esto es lo que pasó."
     },
     "withdraw": {
       "title": "Retirar · Stakeward"

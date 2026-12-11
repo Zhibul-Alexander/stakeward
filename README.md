@@ -34,7 +34,7 @@ You can look before you connect anything: paste a wallet address and see which o
 - **Stake SOL.** Create a new stake account and delegate it in one transaction that your main key signs, then protect it.
 - **Delegate.** A stake that earns nothing is marked Not earning and gets a Delegate button. Validators are listed by open rules in random order: Stakeward recommends no validator and sells no placement.
 - **Try to steal it.** For a stake account, Stakeward simulates what a thief with only the main key gets when they withdraw or remove the lock, and shows the network's answer.
-- **Public challenge.** `/challenge` publishes the main key of a real stake account on mainnet, about 1 SOL locked until 14 April 2027. Anyone can import the key and try to take the stake; the page shows live how much is still there.
+- **Public challenge, finished.** From 13 to 28 October 2026 `/challenge` published the main key of a real stake account on mainnet, 1.01027876 SOL under a lock. No one took it. We moved the stake to a new wallet with Rescue and withdrew 1.012233898 SOL on 4 November; the page now tells what happened, with the transactions.
 - **Check a transaction.** Paste a transaction from any site, and your browser shows whether it touches stake accounts and how. Nothing is sent.
 - **Proof page.** `/proof/<wallet>` shows how much of a wallet's native stake is locked, for a fund, a DAO or a validator to share.
 - **Ask your AI.** Links that open ChatGPT or Claude with a question built from the public data on the page. Stakeward sends nothing to an AI and keeps no answers.
@@ -478,7 +478,7 @@ Two Wrangler environments, each with its own D1 database, Telegram bot, RPC URL 
 
 - `dev`: Solana devnet, https://dev.stakeward.com. It also offers 10-minute and 1-hour locks and the `/dev` pages.
 - `prod`: Solana mainnet, https://stakeward.com.
-- Both serve `/challenge`, each with its own network's public wallet: on mainnet a real stake account of about 1 SOL, locked until 14 April 2027, whose main key anyone can import. Never send SOL to that main key: anyone can take it.
+- Both serve `/challenge`: the record of the finished public challenge on mainnet. Never send SOL to that challenge's main key: its key was public, and anyone can take what arrives.
 
 ```sh
 pnpm deploy:dev

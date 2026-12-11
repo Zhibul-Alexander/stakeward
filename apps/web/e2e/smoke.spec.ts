@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import type { Locator, Page } from '@playwright/test';
 import { readStaticHeaders } from '../static-headers.ts';
 import { expect, test } from './fixtures.ts';
-import { CHALLENGE, CHALLENGE_SECRET, MAIN, mockApi, NOW, rememberOnDevice, SECOND, SMOKE_FIXTURE, SMOKE_STAKE } from './mock-api.ts';
+import { MAIN, mockApi, NOW, rememberOnDevice, SECOND, SMOKE_FIXTURE, SMOKE_STAKE } from './mock-api.ts';
 import { recordScreenMetrics } from './screen-metrics.ts';
 import { catalogStrings, text } from './texts.ts';
 
@@ -399,31 +399,19 @@ const ROUTES: readonly SmokeRoute[] = [
     ready: text('steal.heading'),
   },
   {
-    // The public challenge wallet of this build's network (D154): the live stake first, then the key to copy.
+    // The record of the finished challenge (D158): the same in both builds, with no key and nothing to load.
     path: '/challenge',
     heading: text('challenge.title'),
     shows: async (page) => {
       const hero = page.locator('[data-slot="challenge-hero"]');
-      await expect(hero).toContainText(text(DEVNET ? 'challenge.network.devnet' : 'challenge.network.mainnet'));
+      await expect(hero).toContainText(text('challenge.finished'));
       const figure = (key: Parameters<typeof text>[0]) => hero.locator('dt', { hasText: text(key) }).locator('xpath=following-sibling::dd[1]');
-      await expect(figure('challenge.hero.balance')).toHaveText(CHALLENGE.startSol);
-      await expect(figure('challenge.hero.taken')).toHaveText('0 SOL');
-      const simulate = hero.getByRole('link', { name: text('challenge.hero.simulate') });
-      await expect(simulate).toHaveAttribute('href', `/try-steal/${CHALLENGE.stakeAccount}`);
-      await expect(simulate).toBeInViewport();
-      await expect(page.locator('[data-slot="challenge-key"]')).toHaveText(CHALLENGE_SECRET);
-      await expect(page.getByRole('button', { name: text('challenge.copyKey') })).toBeVisible();
+      await expect(figure('challenge.figures.start')).toHaveText('1.01027876 SOL');
+      await expect(figure('challenge.figures.taken')).toHaveText('0 SOL');
+      await expect(figure('challenge.figures.withdrawn')).toHaveText('1.012233898 SOL');
+      await expect(page.locator('[data-slot="challenge-key"]')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: text('challenge.events.transaction') })).toHaveCount(2);
       await expect(page.locator('[data-slot="never-send"]')).toHaveText(text('challenge.neverSend'));
-      await expect(page.locator('[data-slot="fee-hint"]')).toHaveText(text('challenge.feeHint'));
-      // The QR code carries the page to a phone, so a phone does not show it.
-      await expect(page.locator('[data-slot="challenge-qr"]')).toBeVisible({ visible: (page.viewportSize()?.width ?? 0) >= 640 });
-      await page.getByText(text('challenge.try.show')).click();
-      const urls = await page
-        .locator('[data-slot="command-block"] pre')
-        .evaluateAll((blocks) => blocks.flatMap((block) => [...block.textContent.matchAll(/--url\s+(\S+)/g)].map((match) => match[1])));
-      expect(new Set(urls)).toEqual(new Set([DEVNET ? 'devnet' : 'mainnet-beta']));
-      // Each attempt pays its fee from the visitor's own wallet, as the note on paying from another wallet says.
-      await expect(page.locator('[data-slot="command-block"] pre', { hasText: '--fee-payer me.json' })).toHaveCount(3);
     },
     screen: 'challenge',
   },
