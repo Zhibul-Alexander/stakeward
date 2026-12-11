@@ -1,11 +1,11 @@
 import type { Page, Route } from '@playwright/test';
-import { getAddressEncoder, type Address } from '@solana/kit';
+import { getAddressEncoder, getBase58Decoder, type Address } from '@solana/kit';
 
 /**
  * Test double, Playwright only (never in the site's bundle): the worker's API as the built site reads it (CLAUDE.md
  * section 13, layer 4). It answers the stake account search, the RPC proxy for the reads the pages make
  * (getMultipleAccounts, the Clock sysvar, getEpochInfo, getBalance, getMinimumBalanceForRentExemption, an empty getVoteAccounts), /api/health,
- * /api/stats, /api/sol-price (150 USD per SOL).
+ * /api/stats, /api/sol-price (150 USD per SOL) and /api/challenge.
  * A method or path it does not know fails with HTTP 400, which the shared fixture reports as a console error.
  */
 
@@ -84,6 +84,13 @@ export const STATS = { accountsLocked: 12, lamportsLocked: '1234567891234', aler
 
 /** The stake account of the smoke loop (step 6 spec 13.3): not staked, locked by SECOND until NOW + 190 days. */
 export const SMOKE_STAKE = '472uhJhLhUNK898jCeGUQ2XYA4PTLM7tqng7o7HB7jmD';
+
+/** The main key address of the finished challenge (D158), as src/pages/challenge/result.ts names it. */
+export const CHALLENGE_MAIN_KEY = 'k58pveSMKrZzpmuhSxjVssPWpZLUoKgESwdWP4mJkrw';
+/** What GET /api/challenge serves on mainnet: 64 bytes shaped like a keypair file, ending in that address. Not a real key. */
+export const CHALLENGE_SECRET = getBase58Decoder().decode(
+  Uint8Array.from([...Array.from({ length: 32 }, (_, i) => i + 1), ...getAddressEncoder().encode(CHALLENGE_MAIN_KEY as Address)]),
+);
 
 export const SMOKE_FIXTURE: ApiFixture = {
   accounts: [
@@ -207,6 +214,9 @@ export async function mockApi(page: Page, fixture: ApiFixture): Promise<void> {
   });
   await page.route('**/api/sol-price', async (route) => {
     await json(route, { usd: 150, at: new Date().toISOString() });
+  });
+  await page.route('**/api/challenge', async (route) => {
+    await json(route, { mainKey: CHALLENGE_MAIN_KEY, mainKeySecret: CHALLENGE_SECRET });
   });
   // A ready one-tap rescue kit (D118) for every account, linked to a Telegram chat: the page shows the new owner.
   await page.route('**/api/rescue-kits?*', async (route) => {

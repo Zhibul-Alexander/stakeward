@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import type { Locator, Page } from '@playwright/test';
 import { readStaticHeaders } from '../static-headers.ts';
 import { expect, test } from './fixtures.ts';
-import { MAIN, mockApi, NOW, rememberOnDevice, SECOND, SMOKE_FIXTURE, SMOKE_STAKE } from './mock-api.ts';
+import { CHALLENGE_SECRET, MAIN, mockApi, NOW, rememberOnDevice, SECOND, SMOKE_FIXTURE, SMOKE_STAKE } from './mock-api.ts';
 import { recordScreenMetrics } from './screen-metrics.ts';
 import { catalogStrings, text } from './texts.ts';
 
@@ -399,7 +399,7 @@ const ROUTES: readonly SmokeRoute[] = [
     ready: text('steal.heading'),
   },
   {
-    // The record of the finished challenge (D158): the same in both builds, with no key and nothing to load.
+    // The record of the finished challenge (D158). The mainnet build shows the published key; the devnet one links there.
     path: '/challenge',
     heading: text('challenge.title'),
     shows: async (page) => {
@@ -409,7 +409,10 @@ const ROUTES: readonly SmokeRoute[] = [
       await expect(figure('challenge.figures.start')).toHaveText('1.01027876 SOL');
       await expect(figure('challenge.figures.taken')).toHaveText('0 SOL');
       await expect(figure('challenge.figures.withdrawn')).toHaveText('1.012233898 SOL');
-      await expect(page.locator('[data-slot="challenge-key"]')).toHaveCount(0);
+      const key = page.locator('[data-slot="challenge-key"]');
+      if (DEVNET) await expect(key).toHaveCount(0);
+      else await expect(key).toHaveText(CHALLENGE_SECRET);
+      await expect(page.getByRole('button', { name: text('challenge.key.copy') })).toHaveCount(DEVNET ? 0 : 1);
       await expect(page.getByRole('link', { name: text('challenge.events.transaction') })).toHaveCount(2);
       await expect(page.locator('[data-slot="never-send"]')).toHaveText(text('challenge.neverSend'));
     },

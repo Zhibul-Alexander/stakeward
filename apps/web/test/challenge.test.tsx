@@ -1,20 +1,26 @@
 // Matcher types for this tsconfig (src/test/setup.ts registers them at run time).
 import '@testing-library/jest-dom/vitest';
+import { getBase58Decoder } from '@solana/kit';
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { Router } from 'wouter';
 import { memoryLocation } from 'wouter/memory-location';
 import ChallengePage from '@/pages/challenge/ChallengePage';
 import { CHALLENGE_RESULT } from '@/pages/challenge/result';
 
-// /challenge (D158): the record of the finished challenge. The page reads nothing from the network and loads no key,
-// so it renders with no ports. Tests run as the devnet build; every link must still open mainnet.
+// /challenge (D158): the record of the finished challenge. The page reads nothing from the chain, so it renders with
+// no ports. Tests run as the devnet build; every link must still open mainnet. The published key comes from GET
+// /api/challenge on the mainnet build only: `withKey` stands for that build here.
 
-function renderPage() {
+// 64 bytes shaped like a keypair file; not a real key.
+const SECRET = getBase58Decoder().decode(Uint8Array.from({ length: 64 }, (_, i) => i + 1));
+
+function renderPage(props: { withKey?: boolean; load?: () => Promise<string> } = {}) {
   const location = memoryLocation({ path: '/challenge', record: true });
   render(
     <Router hook={location.hook} searchHook={location.searchHook}>
-      <ChallengePage />
+      <ChallengePage load={() => Promise.resolve(SECRET)} {...props} />
     </Router>,
   );
 }
@@ -51,13 +57,39 @@ describe('/challenge after the challenge', () => {
     ]);
   });
 
-  it('shows no key and nothing to try, warns off the public address, and leads to the visitor’s own stake', () => {
-    renderPage();
-    expect(document.querySelector('[data-slot="challenge-key"]')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Copy key' })).toBeNull();
+  it('shows the published key to copy, the address it gives, and nothing to try', async () => {
+    const user = userEvent.setup();
+    renderPage({ withKey: true });
+    expect(screen.getByRole('heading', { level: 2, name: 'The published key' })).toBeInTheDocument();
+    expect(screen.getByText(/^The key is still here, so you can check all of this yourself\. It controls nothing now\./)).toBeInTheDocument();
+    expect(await screen.findByText(SECRET)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Copy key' }));
+    expect(await navigator.clipboard.readText()).toBe(SECRET);
+    expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+    expect(screen.getByText(CHALLENGE_RESULT.mainKey)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Try to steal it here' })).toBeNull();
     expect(screen.getByText(/^Never send SOL or any other token to the published main key's address\./)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Check your own stake' })).toHaveAttribute('href', '/app');
     expect(screen.getByRole('link', { name: 'Watch the demo' })).toHaveAttribute('href', '/demo');
+  });
+
+  it('says why the key failed to load and loads it again on retry', async () => {
+    const load = vi.fn<() => Promise<string>>().mockRejectedValueOnce(new Error('HTTP 503')).mockResolvedValue(SECRET);
+    const user = userEvent.setup();
+    renderPage({ withKey: true, load });
+    expect(await screen.findByText('Could not load the key')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /try again/i }));
+    expect(await screen.findByText(SECRET)).toBeInTheDocument();
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  it('on the devnet build loads no key and points to the mainnet page, which has it', () => {
+    const load = vi.fn<() => Promise<string>>();
+    renderPage({ load });
+    expect(load).not.toHaveBeenCalled();
+    expect(document.querySelector('[data-slot="challenge-key"]')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Copy key' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'https://stakeward.com/challenge' })).toHaveAttribute('href', 'https://stakeward.com/challenge');
+    expect(screen.getByText(CHALLENGE_RESULT.mainKey)).toBeInTheDocument();
   });
 });

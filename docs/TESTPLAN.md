@@ -450,7 +450,8 @@ Prod работает на https://stakeward-prod.stakeward.workers.dev. 09.10.2
 
 Пункты раздела «/challenge на mainnet (D154)» выше больше не действуют: живой страницы нет.
 
-- [ ] После деплоя открыть https://stakeward.com/challenge на 1280 и на телефоне, в светлой и тёмной теме: «Finished · Solana mainnet», заголовок «The challenge is over. No one took the SOL.», Taken by anyone else 0 SOL, Staked at the start 1.01027876 SOL, Withdrawn by us at the end 1.012233898 SOL. Ключа, кнопки Copy key и команд на странице нет.
+- [ ] После деплоя открыть https://stakeward.com/challenge на 1280 и на телефоне, в светлой и тёмной теме: «Finished · Solana mainnet», заголовок «The challenge is over. No one took the SOL.», Taken by anyone else 0 SOL, Staked at the start 1.01027876 SOL, Withdrawn by us at the end 1.012233898 SOL. Команд CLI, QR-кода и кнопки «Try to steal it here» на странице нет.
+- [ ] Блок «The published key»: ключ показан целиком, Copy key копирует его; в Phantom (Add account → Import private key) он даёт адрес `k58p…Jkrw`, как на странице. SOL на этот адрес не переводить.
 - [ ] Две ссылки «Transaction in Solana Explorer» открывают транзакции mainnet от 28.10.2026 (два AuthorizeChecked) и 04.11.2026 (Withdraw 1.012233898 SOL).
-- [ ] В шапке prod и dev — «Challenge results»; на dev та же страница, ссылки ведут в эксплорер mainnet.
+- [ ] В шапке prod и dev — «Challenge results»; на dev та же страница без ключа, со ссылкой на https://stakeward.com/challenge; ссылки на транзакции ведут в эксплорер mainnet.
 - [ ] Прочитать страницу на ES и GE.

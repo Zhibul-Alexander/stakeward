@@ -34,7 +34,7 @@ You can look before you connect anything: paste a wallet address and see which o
 - **Stake SOL.** Create a new stake account and delegate it in one transaction that your main key signs, then protect it.
 - **Delegate.** A stake that earns nothing is marked Not earning and gets a Delegate button. Validators are listed by open rules in random order: Stakeward recommends no validator and sells no placement.
 - **Try to steal it.** For a stake account, Stakeward simulates what a thief with only the main key gets when they withdraw or remove the lock, and shows the network's answer.
-- **Public challenge, finished.** From 13 to 28 October 2026 `/challenge` published the main key of a real stake account on mainnet, 1.01027876 SOL under a lock. No one took it. We moved the stake to a new wallet with Rescue and withdrew 1.012233898 SOL on 4 November; the page now tells what happened, with the transactions.
+- **Public challenge, finished.** From 13 to 28 October 2026 `/challenge` published the main key of a real stake account on mainnet, 1.01027876 SOL under a lock. No one took it. We moved the stake to a new wallet with Rescue and withdrew 1.012233898 SOL on 4 November; the page now tells what happened, with the transactions and the published key, which anyone can import to check that it gives the address in them.
 - **Check a transaction.** Paste a transaction from any site, and your browser shows whether it touches stake accounts and how. Nothing is sent.
 - **Proof page.** `/proof/<wallet>` shows how much of a wallet's native stake is locked, for a fund, a DAO or a validator to share.
 - **Ask your AI.** Links that open ChatGPT or Claude with a question built from the public data on the page. Stakeward sends nothing to an AI and keeps no answers.

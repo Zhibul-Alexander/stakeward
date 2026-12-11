@@ -2683,7 +2683,18 @@
       "transaction": "Transaction in Solana Explorer"
     },
     "stakeAccount": "Stake account",
-    "mainKey": "Address of the published main key",
+    "key": {
+      "title": "The published key",
+      "hint": "The key is still here, so you can check all of this yourself. It controls nothing now. Import it into Phantom, Solflare or Backpack (Add account, then Import private key): the wallet shows the address below, the same one that signed the rescue transaction above.",
+      "gives": "The address this key gives",
+      "onMainnet": "The key itself is on the mainnet site:",
+      "loading": "Loading the key",
+      "errorTitle": "Could not load the key",
+      "errorBody": "Could not get the key from the Stakeward server. Wait a minute, then try again.",
+      "copy": "Copy key",
+      "copied": "Copied",
+      "copyFailed": "Could not copy. Select the key and copy it by hand."
+    },
     "why": "The stake program checks the lock itself: until it ends, withdrawing and changing the owner need the second key's signature too. Stakeward was not in the way, and it could not have let anyone through either.",
     "neverSend": "Never send SOL or any other token to the published main key's address. Everyone could see its key, so anyone can take what you send.",
     "checkYours": "Check your own stake",

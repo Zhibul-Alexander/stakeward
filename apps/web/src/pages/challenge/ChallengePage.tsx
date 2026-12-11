@@ -1,24 +1,45 @@
 import { formatSol } from '@stakeward/core';
 import { cn } from 'cn';
-import { CircleCheckIcon, ExternalLinkIcon, FlagIcon, KeyRoundIcon, ShieldCheckIcon, TriangleAlertIcon, type LucideIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import {
+  CheckIcon,
+  CircleCheckIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+  FlagIcon,
+  KeyRoundIcon,
+  ScrollTextIcon,
+  ShieldCheckIcon,
+  TriangleAlertIcon,
+  type LucideIcon,
+} from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { Page } from '@/components/layout/Page';
 import { ActionBar } from '@/components/product/action-bar';
 import { AddressText } from '@/components/product/address-text';
+import { ErrorState } from '@/components/product/error-state';
 import { SolAmount } from '@/components/product/sol-amount';
+import { useCopy } from '@/components/product/use-copy';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { explorerUrl } from '@/config';
+import { Spinner } from '@/components/ui/spinner';
+import { explorerUrl, IS_DEVNET, MAINNET_SITE_URL } from '@/config';
+import { useLoad } from '@/hooks/use-load';
 import { formatDate, t } from '@/i18n';
+import { fetchChallengeKey } from './challenge-key.ts';
 import { CHALLENGE_RESULT as RESULT } from './result.ts';
 
 /**
  * /challenge (DECISIONS.md D133, D154, D158): the record of the finished "Try to steal it" challenge. The main key of
  * a locked stake account on mainnet was public here; no one took the stake, and the owner moved it out with Rescue
- * and withdrew it. The page reads nothing from the network: the outcome is final, and every figure links to its
- * transaction on mainnet, whichever cluster this build is for.
+ * and withdrew it. The page reads nothing from the chain: the outcome is final, and every figure links to its
+ * transaction on mainnet, whichever cluster this build is for. The published key is still shown, so that a reader can
+ * import it and see that it gives the main key's address. It comes from GET /api/challenge, not from the bundle, and
+ * only the mainnet worker serves it: the devnet build links to the mainnet page instead.
  */
+
+/** This page on the mainnet site, whose worker serves the published key. */
+const MAINNET_PAGE_URL = `${MAINNET_SITE_URL}/challenge`;
 
 /** A framed block of the page: an icon in a tinted circle, a heading, then its content. */
 function Panel({ icon: Icon, tone, title, children }: { icon: LucideIcon; tone: 'success' | 'neutral'; title: string; children: ReactNode }) {
@@ -69,7 +90,68 @@ function Event({ at, tx, children }: { at: bigint; tx?: string; children: ReactN
   );
 }
 
-export default function ChallengePage() {
+/**
+ * The published key in full with Copy key: a wallet app imports it pasted. It no longer controls the stake; it is here
+ * as the proof that the key on this page was the real main key.
+ */
+function PublishedKey({ load }: { load: () => Promise<string> }) {
+  const [attempt, setAttempt] = useState(0);
+  const secret = useLoad(`challenge#${String(attempt)}`, load);
+  const { state, copy } = useCopy();
+  switch (secret.status) {
+    case 'idle':
+    case 'loading':
+      return (
+        <p role="status" className="flex items-center gap-2 text-sm text-muted">
+          <Spinner aria-hidden="true" className="text-muted" />
+          {t('challenge.key.loading')}
+        </p>
+      );
+    case 'error':
+      return (
+        <ErrorState
+          title={t('challenge.key.errorTitle')}
+          message={t('challenge.key.errorBody')}
+          detail={secret.error.detail}
+          onRetry={() => {
+            setAttempt((value) => value + 1);
+          }}
+        />
+      );
+    case 'ready':
+      return (
+        <div className="flex flex-col gap-3">
+          <p data-slot="challenge-key" className="rounded-md border border-warning-border bg-warning-soft p-3 font-mono text-sm break-all select-all">
+            {secret.value}
+          </p>
+          <div className="flex flex-col gap-1">
+            <Button
+              variant="outline"
+              className="w-full sm:w-fit"
+              onClick={() => {
+                void copy(secret.value);
+              }}
+            >
+              {state === 'copied' ? <CheckIcon aria-hidden="true" className="animate-pop-in" /> : <CopyIcon aria-hidden="true" />}
+              {state === 'copied' ? t('challenge.key.copied') : t('challenge.key.copy')}
+            </Button>
+            <p role="status" className={cn('text-sm text-danger', state !== 'failed' && 'sr-only')}>
+              {state === 'failed' ? t('challenge.key.copyFailed') : state === 'copied' ? t('challenge.key.copied') : ''}
+            </p>
+          </div>
+        </div>
+      );
+  }
+}
+
+export default function ChallengePage({
+  load = () => fetchChallengeKey(),
+  withKey = !IS_DEVNET,
+}: {
+  load?: () => Promise<string>;
+  /** Whether this build's worker serves the key: the mainnet one does. Tests set it. */
+  withKey?: boolean;
+}) {
   const started = formatDate(RESULT.startedAt) ?? '';
   const rescued = formatDate(RESULT.rescuedAt) ?? '';
   return (
@@ -102,7 +184,7 @@ export default function ChallengePage() {
         </div>
       </section>
 
-      <Panel icon={KeyRoundIcon} tone="neutral" title={t('challenge.was.title')}>
+      <Panel icon={ScrollTextIcon} tone="neutral" title={t('challenge.was.title')}>
         <p className="text-base text-pretty">{t('challenge.was.key')}</p>
         <p className="text-base text-pretty">{t('challenge.was.lock', { until: formatDate(RESULT.lockUntil) ?? '' })}</p>
         <p className="text-base text-pretty">{t('challenge.was.counter')}</p>
@@ -118,31 +200,42 @@ export default function ChallengePage() {
             {t('challenge.events.withdraw', { amount: formatSol(RESULT.withdrawnLamports) })}
           </Event>
         </ol>
-        <dl className="grid gap-3 border-t border-border pt-4 text-sm sm:grid-cols-2">
+        <dl className="grid gap-3 border-t border-border pt-4 text-sm">
           <div className="flex flex-col gap-1">
             <dt className="text-muted">{t('challenge.stakeAccount')}</dt>
             <dd>
               <AddressText address={RESULT.stakeAccount} cluster="mainnet" />
             </dd>
           </div>
-          <div className="flex flex-col gap-1">
-            <dt className="text-muted">{t('challenge.mainKey')}</dt>
-            <dd>
-              <AddressText address={RESULT.mainKey} cluster="mainnet" />
-            </dd>
-          </div>
         </dl>
+      </Panel>
+
+      <Panel icon={KeyRoundIcon} tone="neutral" title={t('challenge.key.title')}>
+        <p className="text-base text-pretty">{t('challenge.key.hint')}</p>
+        {withKey ? (
+          <PublishedKey load={load} />
+        ) : (
+          <p className="text-base text-pretty">
+            {t('challenge.key.onMainnet')}{' '}
+            <a href={MAINNET_PAGE_URL} className="text-primary underline underline-offset-2">
+              {MAINNET_PAGE_URL}
+            </a>
+          </p>
+        )}
+        <div className="flex flex-col gap-1 text-sm">
+          <p className="text-muted">{t('challenge.key.gives')}</p>
+          <AddressText address={RESULT.mainKey} variant="full" explorer cluster="mainnet" />
+        </div>
+        <p data-slot="never-send" className="flex items-start gap-2 text-sm font-medium text-pretty text-danger">
+          <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          {t('challenge.neverSend')}
+        </p>
       </Panel>
 
       <Alert tone="success">
         <ShieldCheckIcon aria-hidden="true" />
         <AlertDescription className="text-foreground">{t('challenge.why')}</AlertDescription>
       </Alert>
-
-      <p data-slot="never-send" className="flex items-start gap-2 text-sm font-medium text-pretty text-danger">
-        <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-        {t('challenge.neverSend')}
-      </p>
 
       <ActionBar
         primary={

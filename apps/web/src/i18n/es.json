@@ -2683,7 +2683,18 @@
       "transaction": "Transacción en Solana Explorer"
     },
     "stakeAccount": "Cuenta de stake",
-    "mainKey": "Dirección de la clave principal publicada",
+    "key": {
+      "title": "La clave publicada",
+      "hint": "La clave sigue aquí para que puedas comprobarlo todo tú mismo. Ya no controla nada. Impórtala en Phantom, Solflare o Backpack (Add account y luego Import private key): la billetera muestra la dirección de abajo, la misma que firmó la transacción de rescate de arriba.",
+      "gives": "La dirección que da esta clave",
+      "onMainnet": "La clave está en el sitio de mainnet:",
+      "loading": "Cargando la clave",
+      "errorTitle": "No se pudo cargar la clave",
+      "errorBody": "No se pudo obtener la clave del servidor de Stakeward. Espera un minuto y vuelve a intentarlo.",
+      "copy": "Copiar clave",
+      "copied": "Copiada",
+      "copyFailed": "No se pudo copiar. Selecciona la clave y cópiala a mano."
+    },
     "why": "El programa de stake comprueba el bloqueo por sí mismo: hasta que termina, retirar y cambiar de dueño necesitan también la firma de la segunda clave. Stakeward no estaba en medio, y tampoco habría podido dejar pasar a nadie.",
     "neverSend": "Nunca envíes SOL ni ningún otro token a la dirección de la clave principal publicada. Todos pudieron ver su clave, así que cualquiera puede llevarse lo que envíes.",
     "checkYours": "Revisa tu propio stake",
