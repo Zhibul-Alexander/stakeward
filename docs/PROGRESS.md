@@ -663,3 +663,11 @@ TESTPLAN «Шаг 5»: боты, секреты, регистрация вебх
 - Чем проверено: `pnpm typecheck`, `pnpm lint`; web vitest (новый `test/challenge.test.tsx`: заголовок, три цифры, даты и ссылки на транзакции без `?cluster=devnet`, нет ключа и кнопок попытки); `pnpm e2e` и `pnpm e2e:mainnet`; страница на 1280 и 360 во встроенном браузере, на 360 по-грузински без горизонтальной прокрутки.
 - Не сделано: `docs/screens` не пересняты; воркер, секрет `CHALLENGE_MAIN_KEY` и `scripts/challenge-wallet` не тронуты (D158).
 - Дальше (владелец): прочитать текст страницы и строки es и ka; деплой prod и dev — после ока; решить, убирать ли `GET /api/challenge` и секрет.
+
+## /challenge на prod, зависимости по аудиту (11.12.2026, D158, D159)
+
+- По слову владельца на страницу возвращён опубликованный ключ (блок «The published key»: ключ, Copy key, адрес, который он даёт); на dev вместо ключа ссылка на страницу prod.
+- `pnpm audit` чистый: патч-версии `hono`, `zod`, `vite`, `vitest`, `eslint`, `typescript-eslint` и overrides для `undici`, `ws`, `cross-spawn`, `zod` (D159). До этого job `check` падал на аудите и деплой prod был невозможен.
+- Выкачено на prod workflow `deploy` с коммита `8cc5da9` (запись в docs/deploys.md). Чем проверено: CI `check` и `e2e` на `main` зелёные; `pnpm verify-deploy --env prod --commit 8cc5da9…` — PASS, 87 файлов; https://stakeward.com/challenge открыта в браузере: заголовок «The challenge is over. No one took the SOL.», ключ загружается.
+- Dev не выкатывался: там прежняя версия страницы.
+- Дальше (владелец): пункты TESTPLAN «/challenge: челлендж завершён»; прочитать es и ka; решить, выкатывать ли dev.
